@@ -17,8 +17,17 @@ const ICONS = {
   mail:"M3 6h18v12H3zM3 7l9 6 9-6", in:"M5 9v10M5 5v.01M10 19v-10M10 13c0-2 1.5-4 4-4s4 1.5 4 4v6"
 };
 ICONS.flask="M9 3h6M10 3v6L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 9V3M8 15h8";ICONS.search="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.5 16.5L21 21M11 8v6M8 11h6";ICONS.dna="M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9M9.3 6.5h5.4M8.4 12h7.2M9.3 17.5h5.4";ICONS.pulse="M3 12h4l2.5-6 4 12 2.5-6H21";
+ICONS.shield="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 9v6M9 12h6";
+ICONS.atom='<ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.3"/>';
+ICONS.embryo='<circle cx="9" cy="12" r="5.5"/><circle cx="17" cy="12" r="4"/><circle cx="9" cy="12" r="1.4"/>';
+ICONS.pill='<g transform="rotate(-40 12 12)"><rect x="3" y="8.5" width="18" height="7" rx="3.5"/><path d="M12 8.5v7"/></g>';
+ICONS.brain="M12 5a3 3 0 0 0-5.5-1.2A3.2 3.2 0 0 0 4 8a3.3 3.3 0 0 0 .8 5.3A3.2 3.2 0 0 0 8 18a3 3 0 0 0 4 1.5M12 5a3 3 0 0 1 5.5-1.2A3.2 3.2 0 0 1 20 8a3.3 3.3 0 0 1-.8 5.3A3.2 3.2 0 0 1 16 18a3 3 0 0 1-4 1.5M12 5v14.5";
+ICONS.dumbbell="M6 8v8M3.5 10v4M18 8v8M20.5 10v4M6 12h12";
+ICONS.chip='<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 7.5v5M9.5 10h5"/>';
+ICONS.sprout="M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z";
+ICONS.molecule='<circle cx="12" cy="5" r="2"/><circle cx="5" cy="16.5" r="2"/><circle cx="19" cy="16.5" r="2"/><path d="M11 6.8L6 14.7M13 6.8l5 7.9M7 16.5h10"/>';
 document.querySelectorAll("[data-icon]").forEach(el=>{
-  el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[el.dataset.icon]}"/></svg>`;
+  const v=ICONS[el.dataset.icon];el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${v[0]==="<"?v:`<path d="${v}"/>`}</svg>`;
 });
 
 /* ============ Contato ============ */
@@ -57,9 +66,9 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hx=document.getElementById("hx"), pl=document.getElementById("pl"), NS="http://www.w3.org/2000/svg", N=18, CY=150, A=74;
 const mk=(t,a,p=hx)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 const st=(w,o,s)=>mk("path",{fill:"none",stroke:s,"stroke-opacity":o,"stroke-width":w,"stroke-linecap":"round"});
-const w1=st(13,.34,"url(#sa)"), w2=st(13,.34,"url(#sa2)"), c1=st(2.2,.9,"#fff"), c2=st(2.2,.7,"#fff");
-const rungs=[...Array(N)].map(()=>({l:mk("line",{stroke:"#fff","stroke-width":3,"stroke-linecap":"round"}),a:mk("circle",{fill:"url(#sph)"}),b:mk("circle",{fill:"url(#sph2)"})}));
-const pulses=[0,1,2].map(()=>({h:mk("circle",{r:16,fill:"url(#pg)"},pl),c:mk("circle",{r:3.2,fill:"#fff"},pl)}));
+const w1=st(13,.6,"url(#sa)"), w2=st(13,.5,"url(#sa2)"), c1=st(2.2,.9,"#3F78A8"), c2=st(2.2,.85,"#718BA3");
+const rungs=[...Array(N)].map(()=>({l:mk("line",{stroke:"#718BA3","stroke-width":3,"stroke-linecap":"round"}),a:mk("circle",{fill:"url(#sph)"}),b:mk("circle",{fill:"url(#sph2)"})}));
+const pulses=[0,1,2].map(()=>({h:mk("circle",{r:16,fill:"url(#pg)"},pl),c:mk("circle",{r:3.2,fill:"#3F78A8"},pl)}));
 const X=(k)=>24+k*6.8, K=70;
 function drawHelix(t,time){
   let d1="",d2="";
@@ -83,7 +92,7 @@ const cv=document.getElementById("particles"), cx=cv.getContext("2d");
 let W,H,P=[];
 function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=[...Array(innerWidth<700?22:42)].map(()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,v:Math.random()*.25+.05,a:Math.random()*.5+.25}))}
 function frame(){cx.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
-  cx.beginPath();cx.fillStyle=`rgba(169,184,255,${p.a})`;cx.shadowColor="#A9B8FF";cx.shadowBlur=8;cx.arc(p.x,p.y,p.r,0,7);cx.fill()});
+  cx.beginPath();cx.fillStyle=`rgba(115,169,216,${p.a})`;cx.shadowColor="#73A9D8";cx.shadowBlur=8;cx.arc(p.x,p.y,p.r,0,7);cx.fill()});
   if(!reduce&&!document.hidden)requestAnimationFrame(frame)}
 size();frame();addEventListener("resize",size);
 document.addEventListener("visibilitychange",()=>!document.hidden&&!reduce&&frame());
