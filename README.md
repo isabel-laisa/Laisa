@@ -9,6 +9,3 @@ Site estático (HTML + CSS + JS), sem backend, pronto para o GitHub Pages.
 
 ## Preencher contato
 Edite o objeto `CONTATO` no início de `js/main.js` (e-mail e LinkedIn). Campos vazios aparecem como "a preencher".
-
-## Currículo em PDF
-O botão baixa `assets/curriculo-isabel-laisa-sales.pdf`. Para trocar por outra versão, substitua o arquivo mantendo o mesmo nome.
